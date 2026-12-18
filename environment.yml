@@ -1,0 +1,44 @@
+# Environment for the seismic facies XAI project (F3 Netherlands, Alaudah et al., 2019).
+# Linux x86_64. Requires conda (Miniforge, Miniconda or Anaconda).
+#
+# Install with the helper script, which also checks the imports and registers
+# the Jupyter kernel "facies-xai":
+#   bash install_env.sh --cpu            # laptop without NVIDIA GPU
+#   bash install_env.sh --cuda cu126     # lab machine with NVIDIA GPU (cu118, cu126 or cu128)
+#
+# Used directly with conda, this file creates the CPU variant.
+# Versions are the set already tested together in the course environment (tia-f3).
+
+name: facies-xai
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - pip>=25,<26
+  - pip:
+      # PyTorch; install_env.sh swaps "cpu" for the chosen CUDA variant.
+      - --extra-index-url https://download.pytorch.org/whl/cpu
+      - torch==2.7.1+cpu
+
+      # Arrays, interpolation (vertical stretching counterfactuals), tables and figures.
+      - numpy==1.26.4
+      - scipy==1.15.3
+      - pandas==2.2.3
+      - matplotlib==3.10.3
+
+      # Classical baselines, PCA, K-means and permutation importance.
+      - scikit-learn==1.6.1
+
+      # SegFormer (built from a config, no pretrained weights) and XAI methods.
+      - transformers==4.51.3
+      - captum==0.8.0
+
+      # Dataset download from Zenodo.
+      - requests==2.32.5
+
+      # Notebooks: editing, programmatic generation and headless execution.
+      - jupyterlab==4.4.3
+      - ipykernel==6.29.5
+      - nbformat==5.11.1
+      - nbconvert==7.17.2
