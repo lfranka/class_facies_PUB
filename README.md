@@ -101,22 +101,17 @@ bash scripts/run_reference_benchmark.sh ../facies_classification_benchmark
 To skip the slow Zenodo download, copy `data.zip` into `data/raw/` first; the notebook
 checks its MD5 and only extracts it.
 
-## Report
+## Figures of the report
 
-The report is in `article/` (Elsevier `elsarticle` class). To compile it:
-
-```bash
-cd article && latexmk -pdf main.tex
-```
-
-The figures in `article/figures/` are copies of figures written by the notebooks:
+The data figures of the report are written by these notebooks, in
+`results/<experiment>/<run folder>/figures/`:
 
 | Figure in the report | File | Notebook |
 |---|---|---|
 | 1 | `class_fraction_by_depth.pdf` | 01 |
 | 2 | `split_map.pdf` | 01 |
 | 3 | `kmeans_inline_500.pdf` | 04 |
-| 4 | workflow, drawn in `main.tex` (TikZ) | – |
+| 4 | workflow diagram, drawn in the report itself | – |
 | 5 | `permutation_importance_rf_depth.pdf` | 05 |
 | 6 | `miou_validation_test1_test2_all_seeds.pdf` | 07 |
 | 7 | `predictions_test1_inline_200_seed0.pdf` | 07 |
@@ -126,8 +121,7 @@ The figures in `article/figures/` are copies of figures written by the notebooks
 | 11 | `reliability_test1_test2.pdf` | 09 |
 | 12 | `uncertainty_test1_inline_200.pdf` | 09 |
 
-After a new run, each file is in `results/<experiment>/<run folder>/figures/`. The numbers in
-the tables come from the CSV and JSON files saved next to them.
+The numbers in the tables of the report come from the CSV and JSON files saved next to them.
 
 ## Data splits
 
@@ -149,7 +143,6 @@ the tables come from the CSV and JSON files saved next to them.
   `python scripts/build_<notebook>.py --overwrite`.
 - `data/raw/`: original data (never modified); `data/processed/`: derived files.
 - `checkpoints/`: trained models; `results/`: tables and figures, one timestamped folder per run.
-- `article/`: report (LaTeX, bibliography, figures and compiled PDF).
 
 `data/`, `checkpoints/` and `results/` are not versioned. No result, checkpoint or figure is
 ever overwritten: every run writes to a new folder, and saved models are loaded instead of
